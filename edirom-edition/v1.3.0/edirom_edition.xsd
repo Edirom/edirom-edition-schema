@@ -1578,6 +1578,12 @@
                             </xs:choice>
                         </xs:sequence>
                         
+                        <!-- CONCORDANCE/@XML:LANG -->
+                        <xs:attribute ref="xml:lang">
+                            <xs:annotation>
+                                <xs:documentation xml:lang="de">Die Konkordanz wird nur angezeigt, wenn die Sprache der Oberfläche übereinstimmt (sprachabhängige Konkordanzen)</xs:documentation>
+                            </xs:annotation>
+                        </xs:attribute>
                     </xs:complexType>
                 </xs:element>
             </xs:sequence>
@@ -1595,6 +1601,12 @@
                             <xs:element minOccurs="1" maxOccurs="1" ref="connections"/>
                         </xs:sequence>
 
+                        <!-- GROUP/@XML:LANG -->
+                        <xs:attribute ref="xml:lang">
+                            <xs:annotation>
+                                <xs:documentation xml:lang="de">Die Gruppe wird nur angezeigt, wenn die Sprache der Oberfläche übereinstimmt (sprachabhängige Konkordanzen)</xs:documentation>
+                            </xs:annotation>
+                        </xs:attribute>
                     </xs:complexType>
                 </xs:element>
             </xs:sequence>
@@ -1613,6 +1625,28 @@
                         </xs:sequence>
                         
                         <xs:attribute name="name" type="xs:string"/>
+
+                        <!-- CONNECTION/@XML:LANG -->
+                        <xs:attribute ref="xml:lang">
+                            <xs:annotation>
+                                <xs:documentation xml:lang="de">Die Verbindung wird nur angezeigt, wenn die Sprache der Oberfläche übereinstimmt (sprachabhängige Konkordanzen)</xs:documentation>
+                            </xs:annotation>
+                        </xs:attribute>
+
+                        <!-- CONNECTION/@XML:ID -->
+                        <xs:attribute ref="xml:id">
+                            <xs:annotation>
+                                <xs:documentation xml:lang="de">ID der Verbindung, auf die sich gleichwertige Verbindungen in Gruppen anderer Sprachen mit @sameAs beziehen können</xs:documentation>
+                            </xs:annotation>
+                        </xs:attribute>
+
+                        <!-- CONNECTION/@SAMEAS -->
+                        <xs:attribute name="sameAs" type="xs:anyURI">
+                            <xs:annotation>
+                                <xs:documentation xml:lang="de">Verweis (#ID) auf die gleichwertige Verbindung in einer anderen Sprache; Edirom Online verwendet deren ID</xs:documentation>
+                            </xs:annotation>
+                        </xs:attribute>
+
                         <xs:attribute name="plist" use="required">
                             <xs:simpleType>
                                 <xs:union>
