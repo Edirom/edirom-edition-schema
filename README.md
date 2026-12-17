@@ -3,7 +3,7 @@ The schema files for different versions of the edition.xml file used throughout 
 
 # Contributing and Repo Organisation
 
-This repo uses the gitflow model as introduced in (Driessen 2010). Consequently the develop branch is for the main development, while the master branch is used for releases.
+This repo uses the gitflow model as introduced in (Driessen 2010). Consequently, development happens on the `develop` branch, while the `main` branch holds the releases.
 
 # Literature 
 
