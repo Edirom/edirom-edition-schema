@@ -10,3 +10,7 @@ This repo uses the gitflow model as introduced in (Driessen 2010). Consequently 
 * Driessen 2010
   
   Driessen, Vincent: A successful Git branching model, 2010 https://nvie.com/posts/a-successful-git-branching-model/
+
+# License
+
+The schema files are licensed under [CC BY 4.0](LICENSE).
