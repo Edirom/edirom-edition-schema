@@ -1,99 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <schema xmlns="http://purl.oclc.org/dsdl/schematron" queryBinding="xslt2">
     
-    <ns prefix="edirom" uri="http://www.edirom.de/ns/1.2" />
+    <ns prefix="edirom" uri="http://www.edirom.de/ns/1.3" />
     <ns prefix="tei" uri="http://www.tei-c.org/ns/1.0" />
     <ns prefix="xml" uri="http://www.w3.org/XML/1998/namespace" />
-
-    <pattern id="edition_id">
-        <rule context="edirom:edition">
-            <assert test="matches(./@xml:id, 'edition-[0-9]{8}')">Die ID eines edition-Elements muss dem Muster 'edition-[0-9]{8}' folgen</assert>
-        </rule>
-    </pattern>
-
-    <pattern id="voiceGroup_id">
-        <rule context="edirom:voiceGroup">
-            <assert test="matches(./@xml:id, 'voiceGroup-[0-9]+')">Die ID eines voiceGroup-Elements muss dem Muster 'voiceGroup-[0-9]+' folgen</assert>
-        </rule>
-    </pattern>
-    
-    <pattern id="navigatorItem_id">
-        <rule context="edirom:navigatorItem">
-            <assert test="matches(./@xml:id, 'navItem-[0-9]+')">Die ID eines navigatorItem-Elements muss dem Muster 'navItem-[0-9]+' folgen</assert>
-        </rule>
-    </pattern>
-    
-    <pattern id="navigatorCategory_id">
-        <rule context="edirom:navigatorCategory">
-            <assert test="matches(./@xml:id, 'navCategory-[0-9]+')">Die ID eines navigatorCategory-Elements muss dem Muster 'navCategory-[0-9]+' folgen</assert>
-        </rule>
-    </pattern>
-    
-    <pattern id="voice_id">
-        <rule context="edirom:voice">
-            <assert test="matches(./@xml:id, 'voice-[0-9]+')">Die ID eines voice-Elements muss dem Muster 'voice-[0-9]+' folgen</assert>
-        </rule>
-    </pattern>
-    
-    <pattern id="part_id">
-        <rule context="edirom:part">
-            <assert test="matches(./@xml:id, 'part-[0-9]+')">Die ID eines part-Elements muss dem Muster 'part-[0-9]+' folgen</assert>
-        </rule>
-    </pattern>
-    
-    <pattern id="text_id">
-        <rule context="edirom:texts/edirom:text">
-            <assert test="matches(./@xml:id, 'text-[0-9]+')">Die ID eines text-Elements muss dem Muster 'text-[0-9]+' folgen</assert>
-        </rule>
-    </pattern>
-    
-    <pattern id="facsimile_id">
-        <rule context="edirom:facsimiles/edirom:facsimile">
-            <assert test="matches(./@xml:id, 'facsimile-[0-9]+')">Die ID eines facsimile-Elements muss dem Muster 'facsimile-[0-9]+' folgen</assert>
-        </rule>
-    </pattern>
-    
-    <pattern id="barGroup_id">
-        <rule context="edirom:bars/edirom:barGroup">
-            <assert test="matches(./@xml:id, 'barGroup-[0-9]+')">Die ID eines barGroup-Elements muss dem Muster 'barGroup-[0-9]+' folgen</assert>
-        </rule>
-    </pattern>
-    
-    <pattern id="bar_id">
-        <rule context="edirom:bars/edirom:bar">
-            <assert test="matches(./@xml:id, 'bar-[0-9]+')">Die ID eines bar-Elements muss dem Muster 'bar-[0-9]+' folgen</assert>
-        </rule>
-    </pattern>
-    
-    <pattern id="source_id">
-        <rule context="edirom:source">
-            <assert test="matches(./@xml:id, 'source-[0-9]+')">Die ID eines source-Elements muss dem Muster 'source-[0-9]+' folgen</assert>
-        </rule>
-    </pattern>
-    
-    <pattern id="description_id">
-        <rule context="edirom:description">
-            <assert test="matches(./@xml:id, 'description-[0-9]+')">Die ID eines description-Elements muss dem Muster 'description-[0-9]+' folgen</assert>
-        </rule>
-    </pattern>
-    
-    <pattern id="layer_id">
-        <rule context="edirom:source/edirom:layers/edirom:layer">
-            <assert test="matches(./@xml:id, 'layer-[0-9]+')">Die ID eines layer-Elements muss dem Muster 'layer-[0-9]+' folgen</assert>
-        </rule>
-    </pattern>
-    
-    <pattern id="annotation_id">
-        <rule context="edirom:annotation">
-            <assert test="matches(./@xml:id, 'annotation-([0-9a-zA-Z]+-)?[0-9]+')">Die ID eines annotation-Elements muss dem Muster 'annotation-([0-9a-zA-Z]+-)?[0-9]+' folgen</assert>
-        </rule>
-    </pattern>
-    
-    <pattern id="work_id">
-        <rule context="edirom:work">
-            <assert test="matches(./@xml:id, 'work-[0-9]+')">Die ID eines work-Elements muss dem Muster 'work-[0-9]+' folgen</assert>
-        </rule>
-    </pattern>
     
 
     <pattern id="tei_TEI">
@@ -164,8 +74,14 @@
     
     <pattern id="name">
         <rule context="edirom:names/edirom:name">
-            <assert test="string-length(./text()) > 0 or tei:persName">Es muss entweder ein Name oder ein tei:persName Element angegeben werden</assert>
+            <assert test="normalize-space(string-join(text(), '')) != '' or tei:persName">Es muss entweder ein Name oder ein tei:persName Element angegeben werden</assert>
         </rule>
     </pattern>
     
+
+    <pattern id="language">
+        <rule context="edirom:languages/edirom:language">
+            <assert test="normalize-space(@xml:lang) != ''" xml:lang="de">Das Attribut xml:lang einer Sprache darf nicht leer sein.</assert>
+        </rule>
+    </pattern>
 </schema>
